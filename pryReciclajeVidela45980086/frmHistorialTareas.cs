@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace PryElgueta_IEFI
+namespace pryReciclajeVidela45980086
 {
     public partial class frmHistorialTareas : Form
     {
@@ -28,7 +28,7 @@ namespace PryElgueta_IEFI
             conexion.cargarListaUsuarios(lstUsuarios);
             conexion.cargarListaTareas(lstTareas);
 
-            dtpFecha.Value = DateTime.Now;
+           //dtpFecha.Value = DateTime.Now;
             controlEnPantalla = cmbSeleccionarDato;
 
             añadirColumnas(dgvMostrar);
@@ -353,5 +353,10 @@ namespace PryElgueta_IEFI
         }
 
         #endregion
+
+        private void dgvMostrar_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

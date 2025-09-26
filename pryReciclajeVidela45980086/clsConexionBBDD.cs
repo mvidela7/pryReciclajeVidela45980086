@@ -293,7 +293,7 @@ namespace pryReciclajeVidela45980086
 
                 switch (registro.tipoEvento)
                 {
-                    case "Login": 
+                    case "Login":
                         descripcion = "El usuario inició sesión en el programa.";
                         break;
                     case "Logout":
@@ -321,7 +321,7 @@ namespace pryReciclajeVidela45980086
 
                 cmd.ExecuteNonQuery();
             }
-            catch ( Exception ex )
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
@@ -335,80 +335,81 @@ namespace pryReciclajeVidela45980086
 
         #region Metodos Tareas...
 
-        //public void cargarListaTareas(List<clsTarea> lista)
-        //{
-        //    try
-        //    {
-        //        conexionBaseDatos = new SqlConnection(cadenaConexion);
-        //        conexionBaseDatos.Open();
+        public void cargarListaTareas(List<clsTarea> lista)
+        {
+            try
+            {
+                conexionBaseDatos = new SqlConnection(cadenaConexion);
+                conexionBaseDatos.Open();
 
-        //        string query = "SELECT * FROM Tareas";
-        //        comandoBaseDatos = new SqlCommand(query, conexionBaseDatos);
+                string query = "SELECT * FROM Tareas";
+                comandoBaseDatos = new SqlCommand(query, conexionBaseDatos);
 
-        //        lista.Clear();
+                lista.Clear();
 
-        //        using (SqlDataReader reader = comandoBaseDatos.ExecuteReader())
-        //        {
-        //            while (reader.Read())
-        //            {
-        //                clsTarea registro = new clsTarea(
-        //                    reader.GetInt32(0),       // Id
-        //                    reader.GetInt32(1),       // UsuarioId
-        //                    reader.GetDateTime(2),    // Fecha
-        //                    reader.GetString(3),      // Tarea
-        //                    reader.GetString(4),      // Lugar
-        //                    reader.GetString(5),      // Uniforme
-        //                    reader.GetString(6),      // Licencia
-        //                    reader.GetString(7),      // Reclamo
-        //                    reader.GetString(8)       // Comentario
-        //                );
-        //                lista.Add(registro);
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show(ex.Message);
-        //    }
-        //    finally
-        //    {
-        //        conexionBaseDatos.Close();
-        //    }
+                using (SqlDataReader reader = comandoBaseDatos.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        clsTarea registro = new clsTarea(
+                            reader.GetInt32(0),       // Id
+                            reader.GetInt32(1),       // UsuarioId
+                            reader.GetDateTime(2),    // Fecha
+                            reader.GetString(3),      // Tarea
+                            reader.GetString(4),      // Lugar
+                            reader.GetString(5),      // Uniforme
+                            reader.GetString(6),      // Licencia
+                            reader.GetString(7),      // Reclamo
+                            reader.GetString(8)       // Comentario
+                        );
+                        lista.Add(registro);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conexionBaseDatos.Close();
+            }
 
-        //}
+        }
 
-        //public void agregarTarea(clsTarea tarea)
-        //{
-        //    try
-        //    {
-        //        conexionBaseDatos = new SqlConnection(cadenaConexion);
-        //        conexionBaseDatos.Open();
+        public void agregarTarea(clsTarea tarea)
+        {
+            try
+            {
+                conexionBaseDatos = new SqlConnection(cadenaConexion);
+                conexionBaseDatos.Open();
 
-        //        string insertQuery = "INSERT INTO Tareas (UsuarioId, Fecha, Tarea, Lugar, Uniforme, Licencia, Reclamo, Comentario) VALUES " +
-        //            "(@usuarioId, @fecha, @tarea, @lugar, @uniforme, @licencia, @reclamo, @comentario)";
-        //        SqlCommand cmd = new SqlCommand(insertQuery, conexionBaseDatos);
+                string insertQuery = "INSERT INTO Tareas (UsuarioId, Fecha, Tarea, Lugar, Uniforme, Licencia, Reclamo, Comentario) VALUES " +
+                    "(@usuarioId, @fecha, @tarea, @lugar, @uniforme, @licencia, @reclamo, @comentario)";
+                SqlCommand cmd = new SqlCommand(insertQuery, conexionBaseDatos);
 
-        //        cmd.Parameters.AddWithValue("@usuarioId", tarea.usuarioId);
-        //        cmd.Parameters.AddWithValue("@fecha", tarea.fecha);
-        //        cmd.Parameters.AddWithValue("@tarea", tarea.tarea);
-        //        cmd.Parameters.AddWithValue("@lugar", tarea.lugar);
-        //        cmd.Parameters.AddWithValue("@uniforme", tarea.uniforme);
-        //        cmd.Parameters.AddWithValue("@licencia", tarea.licencia);
-        //        cmd.Parameters.AddWithValue("@reclamo", tarea.reclamo);
-        //        cmd.Parameters.AddWithValue("@comentario", tarea.comentario);
+                cmd.Parameters.AddWithValue("@usuarioId", tarea.usuarioId);
+                cmd.Parameters.AddWithValue("@fecha", tarea.fecha);
+                cmd.Parameters.AddWithValue("@tarea", tarea.tarea);
+                cmd.Parameters.AddWithValue("@lugar", tarea.lugar);
+                cmd.Parameters.AddWithValue("@uniforme", tarea.uniforme);
+                cmd.Parameters.AddWithValue("@licencia", tarea.licencia);
+                cmd.Parameters.AddWithValue("@reclamo", tarea.reclamo);
+                cmd.Parameters.AddWithValue("@comentario", tarea.comentario);
 
-        //        cmd.ExecuteNonQuery();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show(ex.Message);
-        //    }
-        //    finally
-        //    {
-        //        conexionBaseDatos.Close();
-        //    }
-        //}
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conexionBaseDatos.Close();
+            }
+            //}
 
-        #endregion
+            #endregion
+        }
     }
 }

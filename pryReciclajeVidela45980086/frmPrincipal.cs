@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using PryElgueta_IEFI;
 
 namespace pryReciclajeVidela45980086
 {
@@ -207,6 +206,18 @@ namespace pryReciclajeVidela45980086
         {
             frmHistorialTareas frmHistorialTareas = new frmHistorialTareas();
             frmHistorialTareas.ShowDialog();
+        }
+
+        private void usuariosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmGestionUsuarios us = new frmGestionUsuarios();
+            us.ShowDialog();
+        }
+
+        private void auditoriaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAuditoria au = new frmAuditoria();
+            au.ShowDialog();
         }
     }
 }
